@@ -1,0 +1,119 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adf-caresync-jay"
+		},
+		"LS_AzureDatabricks1_accessToken": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accessToken' of 'LS_AzureDatabricks1'"
+		},
+		"LS_AzureSqlDatabase1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_AzureSqlDatabase1'"
+		},
+		"LS_PostgreSQL_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_PostgreSQL'"
+		},
+		"LS_ADLS_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://caresyncprojectjay.dfs.core.windows.net/"
+		},
+		"LS_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1201-040527-27rqu3ru"
+		},
+		"LS_AzureSqlDatabase1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "caresync-server-j.database.windows.net"
+		},
+		"LS_AzureSqlDatabase1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sql-db-caresync"
+		},
+		"LS_AzureSqlDatabase1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "jaydeep"
+		},
+		"LS_PostgreSQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-frosty-queen-be5mbxca-pooler.c-9.us-east-2.aws.neon.tech"
+		},
+		"LS_PostgreSQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LS_PostgreSQL_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adf-caresync-jay_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_AzureDatabricks1_accessToken": {
+						"value": "[parameters('LS_AzureDatabricks1_accessToken')]"
+					},
+					"LS_AzureSqlDatabase1_password": {
+						"value": "[parameters('LS_AzureSqlDatabase1_password')]"
+					},
+					"LS_PostgreSQL_password": {
+						"value": "[parameters('LS_PostgreSQL_password')]"
+					},
+					"LS_ADLS_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_properties_typeProperties_url')]"
+					},
+					"LS_AzureDatabricks1_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('LS_AzureDatabricks1_properties_typeProperties_existingClusterId')]"
+					},
+					"LS_AzureSqlDatabase1_properties_typeProperties_server": {
+						"value": "[parameters('LS_AzureSqlDatabase1_properties_typeProperties_server')]"
+					},
+					"LS_AzureSqlDatabase1_properties_typeProperties_database": {
+						"value": "[parameters('LS_AzureSqlDatabase1_properties_typeProperties_database')]"
+					},
+					"LS_AzureSqlDatabase1_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AzureSqlDatabase1_properties_typeProperties_userName')]"
+					},
+					"LS_PostgreSQL_properties_typeProperties_server": {
+						"value": "[parameters('LS_PostgreSQL_properties_typeProperties_server')]"
+					},
+					"LS_PostgreSQL_properties_typeProperties_database": {
+						"value": "[parameters('LS_PostgreSQL_properties_typeProperties_database')]"
+					},
+					"LS_PostgreSQL_properties_typeProperties_username": {
+						"value": "[parameters('LS_PostgreSQL_properties_typeProperties_username')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
