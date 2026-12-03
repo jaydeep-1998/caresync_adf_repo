@@ -278,7 +278,7 @@
 								"source": {
 									"type": "AzureSqlSource",
 									"sqlReaderQuery": {
-										"value": "@SELECT watermark_value FROM ctrl.watermark WHERE table_id = @(pipeline().parameters.table_id);",
+										"value": "SELECT watermark_value\nFROM ctrl.watermark\nWHERE table_id = @(pipeline().parameters.table_id);",
 										"type": "Expression"
 									},
 									"queryTimeout": "02:00:00",
