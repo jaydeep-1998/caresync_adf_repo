@@ -71,7 +71,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "SELECT * FROM Public.@{activity('Read table details').output.firstRow.source_table_name}\n@{\n    if(\n        equals(activity('Read table details').output.firstRow.load_type, 'FULL'),\n        '',\n        concat(\n            ' WHERE', activity('Read table details').output.firstRow.watermark_column ,'  > ', '''',\n            variables('watermark_value'),\n            ''''\n        )\n    )\n}",
+							"value": "SELECT * FROM Public.@{activity('Read table details').output.firstRow.source_table_name}\n@{\n    if(\n        equals(activity('Read table details').output.firstRow.load_type, 'FULL'),\n        '',\n        concat(\n            ' WHERE ', activity('Read table details').output.firstRow.watermark_column ,'  > ', '''',\n            variables('watermark_value'),\n            ''''\n        )\n    )\n}",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
