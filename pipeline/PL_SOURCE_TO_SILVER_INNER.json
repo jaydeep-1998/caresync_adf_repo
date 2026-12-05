@@ -318,7 +318,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"on": {
-						"value": "@(activity('Read table details').output.firstRow.source_system)",
+						"value": "@activity('Read table details').output.firstRow.source_system",
 						"type": "Expression"
 					},
 					"cases": [
