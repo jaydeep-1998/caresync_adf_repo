@@ -440,6 +440,10 @@
 											"referenceName": "ds_csv_binary",
 											"type": "DatasetReference",
 											"parameters": {
+												"folder": {
+													"value": "@concat(activity('Read table details').output.firstRow.source_system,\n    '/',\n    activity('Read table details').output.firstRow.source_table_name,\n    '/',\n    variables('set start time'))",
+													"type": "Expression"
+												},
 												"container": "landing"
 											}
 										}
