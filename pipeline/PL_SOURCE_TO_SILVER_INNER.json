@@ -81,6 +81,10 @@
 						"table_name": {
 							"value": "@activity('Read table details').output.firstRow.bronze_table_name",
 							"type": "Expression"
+						},
+						"source_file_format": {
+							"value": "@coalesce(activity('Read table details').output.firstRow.source_file_format,'')",
+							"type": "Expression"
 						}
 					}
 				},
