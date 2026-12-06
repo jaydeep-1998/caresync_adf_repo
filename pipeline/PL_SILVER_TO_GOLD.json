@@ -174,7 +174,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "UPDATE ctrl.audit_log \nSET status='success', end_time= SYSUTCDATETIME(), records_written = @{activity('bronze to silver').output.runOutput}\nWHERE adf_run_id ='@{pipeline().parameters.adf_run_id}' and table_id = @{pipeline().parameters.table_id}",
+											"value": "UPDATE ctrl.audit_log \nSET status='success', end_time= SYSUTCDATETIME(), records_written = @{activity('silver to gold').output.runOutput}\nWHERE adf_run_id ='@{pipeline().parameters.adf_run_id}' and table_id = @{item().table_id}",
 											"type": "Expression"
 										}
 									}
