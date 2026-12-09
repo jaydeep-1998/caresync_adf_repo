@@ -19,11 +19,9 @@ The design is **metadata-driven**: which tables to load, how to load them (full 
         │  config, watermark, audit log                                   │
         └──────────────── Azure SQL Database (ctrl schema) ◄──────────────┘
 
+```
 <img width="1681" height="711" alt="Screenshot 2026-12-09 081246" src="https://github.com/user-attachments/assets/b6c9baf1-5070-4a5e-bb28-1233fe25f5da" />
 <img width="1802" height="758" alt="Screenshot 2026-12-09 081132" src="https://github.com/user-attachments/assets/bd3587a0-5aa2-460d-9233-c5f99c650585" />
-
-```
-
 ---
 
 ## Pipelines
