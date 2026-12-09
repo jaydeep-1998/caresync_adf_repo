@@ -1,4 +1,4 @@
-<img width="1681" height="711" alt="image" src="https://github.com/user-attachments/assets/6c0c7732-46d9-47fa-96b1-f6f2ff124208" /># CareSync: Azure Data Factory Orchestration
+# CareSync: Azure Data Factory Orchestration
 
 The **Azure Data Factory (ADF)** repository for the **CareSync Health Network** data engineering project. It holds the pipelines, datasets and linked services that orchestrate data from two source systems through a **medallion architecture** (Landing → Bronze → Silver → Gold), running the Databricks transformation notebooks and logging every run to a metadata database.
 
